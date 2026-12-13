@@ -11,13 +11,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'py -m pip install pytest'
+                bat '"C:\\Users\\nohma\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat 'py -m pytest -v'
+                bat '"C:\\Users\\nohma\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m pytest -v'
             }
         }
     }
@@ -26,7 +26,6 @@ pipeline {
         success {
             echo 'All unit tests passed successfully!'
         }
-
         failure {
             echo 'Unit testing failed. Please fix the errors.'
         }
